@@ -14,6 +14,8 @@
 //     primero) y una tanda grande pasa de la capa vieja a la nueva;
 //   - el costo del lote es la suma de lo que salió de cada capa;
 //   - la existencia del pan sube esas unidades.
+// Y el Pan integral: su receta lleva harina integral y ajonjolí, y una
+// tanda de 5 los descuenta.
 // Y el caso negativo: si un insumo no alcanza, 400 con lo que falta y no se
 // descuenta nada.
 import { readFileSync } from 'node:fs';
@@ -184,6 +186,18 @@ prueba('N2', 'Y no se descuenta nada: ni existencias, ni kárdex, ni orden de pr
   cambios.length === 0 && despues.kardex.movimientos.length === antes.kardex.movimientos.length
     && despues.ordenes === antes.ordenes && existenciaPan(despues, empanada) === existenciaPan(antes, empanada),
   `insumos cambiados=${cambios.map((m) => m.nombre).join(',') || 0} movimientos ${antes.kardex.movimientos.length}→${despues.kardex.movimientos.length}`);
+
+// ---- Pan integral (migración 20261229160000) --------------------------------------
+// Su receta lleva harina integral y ajonjolí, y una tanda los descuenta.
+console.log('\n== Pan integral');
+const integral = recetas.find((p) => p.nombre === 'Pan integral');
+const lineasIntegral = integral ? JSON.parse(psql(`SELECT FN_RECETA_JSON('${integral.producto}', '${integral.tamano}')`)).lineas : [];
+const llevaIntegral = ['Harina integral', 'Harina de trigo', 'Avena en hojuelas', 'Ajonjolí'].every((x) => lineasIntegral.some((l) => l.nombre === x));
+prueba('I1', 'La receta del Pan integral lleva harina integral, harina de trigo, avena y ajonjolí', llevaIntegral,
+  lineasIntegral.map((l) => `${l.nombre} ${l.cantidad}`).join(', ') || 'falta la migración 20261229160000');
+if (llevaIntegral) {
+  await tanda('I2', { ...integral, receta: Object.fromEntries(lineasIntegral.map((l) => [l.material, n(l.cantidad)])) }, 5);
+}
 
 const fallas = resultados.filter((r) => !r.ok).length;
 console.log(`\n== ${resultados.length - fallas} de ${resultados.length} pruebas bien`);
