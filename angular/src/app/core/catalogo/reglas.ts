@@ -60,6 +60,8 @@ export function normalizar(dato: unknown): Producto {
     precio: p['precio'] as number,
     foto: p['foto'] as string,
     alt: (p['alt'] as string).trim(),
+    // La descripción es opcional (la escribe el panel); otra cosa que texto, nada.
+    descripcion: typeof p['descripcion'] === 'string' ? p['descripcion'].trim() : '',
     // Lo que no se vende, o de lo que hoy no queda nada, está agotado.
     disponible: p['disponible'] !== false && existencia !== 0,
     existencia,

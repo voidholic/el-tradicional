@@ -37,6 +37,13 @@ export const STORE_ROUTES: Routes = [
     loadComponent: () => import('./catalogo/catalogo').then((m) => m.Catalogo),
   },
   {
+    // Un producto, con su foto grande y su descripción. El id sale del nombre
+    // (pan-de-yuca); uno que no existe lo dice la propia página.
+    path: 'producto/:id',
+    resolve: { cargado: () => inject(CatalogoService).cargar().then(() => true) },
+    loadComponent: () => import('./producto/producto').then((m) => m.ProductoPagina),
+  },
+  {
     path: 'nosotros',
     loadComponent: () => import('./nosotros/nosotros').then((m) => m.Nosotros),
   },

@@ -26,6 +26,7 @@ export const MENU: Record<string, { que: string; icono: string }> = {
   contabilidad: { que: 'Asientos y saldos de las cuentas', icono: 'M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01' },
   equipo: { que: 'Empleados y quién entra al panel', icono: 'M6 8a3 3 0 1 0 6 0 3 3 0 1 0-6 0M3 20a6 6 0 0 1 12 0M16 5.5a2.5 2.5 0 0 1 0 5M21 20a5 5 0 0 0-3.5-4.8' },
   nomina: { que: 'Sueldos del mes', icono: 'M4 6h16v13H4zM4 10h16M8 3v4M16 3v4' },
+  tienda: { que: 'El WhatsApp que ve el cliente', icono: 'M4 10h16l-1-5H5zM5 10v10h14V10M10 20v-5h4v5' },
 };
 
 export type Tono = 'bien' | 'atento' | 'mal';

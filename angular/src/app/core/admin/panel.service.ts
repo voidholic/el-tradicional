@@ -32,6 +32,7 @@ export const SECCIONES = [
   { id: 'contabilidad', nombre: 'Contabilidad', permiso: 'contabilidad.aprobar', grupo: 'Administración' },
   { id: 'equipo', nombre: 'Equipo', permiso: 'usuarios.gestionar', grupo: 'Administración' },
   { id: 'nomina', nombre: 'Nómina', permiso: 'nomina.aprobar', grupo: 'Administración' },
+  { id: 'tienda', nombre: 'Tienda', permiso: 'tienda.gestionar', grupo: 'Administración' },
 ] as const;
 
 export type Seccion = (typeof SECCIONES)[number];

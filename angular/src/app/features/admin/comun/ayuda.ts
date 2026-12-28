@@ -75,4 +75,7 @@ export const AYUDA: Record<string, Ayuda> = {
     que: 'El rol de pago de cada empleado en el mes: sueldo, aporte al IESS, horas extra y descuentos. Al aprobarlo queda listo para pagar.',
     siguiente: { id: 'contabilidad', porque: 'para revisar el registro de los sueldos' },
   },
+  tienda: {
+    que: 'El número de WhatsApp que el cliente ve en Contáctanos. Al guardarlo, la página lo usa enseguida, sin volver a publicar el sitio.',
+  },
 };

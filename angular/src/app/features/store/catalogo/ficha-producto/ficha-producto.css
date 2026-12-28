@@ -154,3 +154,7 @@
   .card-agotado { margin-left: auto; }
   .card-agotado { min-height: 0; font-size: .72rem; white-space: nowrap; }
 }
+/* El nombre enlaza a /producto/:id: se ve como el título de siempre y se
+   subraya al pasar el puntero o con el foco. */
+.product-enlace { color: inherit; text-decoration: none; }
+.con-puntero .product-enlace:hover, .product-enlace:focus-visible { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }

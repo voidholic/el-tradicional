@@ -148,6 +148,10 @@ app-seccion { display: block; }
 .admin-producto { padding: .5rem .8rem; background: var(--papel); border: 1px solid var(--masa-linea); border-radius: var(--r-chip); }
 .admin-producto-cabeza { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .8rem; margin-bottom: .1rem; color: var(--horno); font: 1rem Arial, sans-serif; }
 .admin-producto-cat { color: var(--horno-suave); font-size: .85rem; }
+.admin-producto-descripcion { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .5rem .8rem; margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--masa-linea); }
+.admin-producto-descripcion .admin-campo { flex: 1 1 18rem; }
+.admin-campo textarea { min-height: 44px; padding: .5rem .6rem; border: 1px solid var(--horno); border-radius: var(--r-btn); background: var(--papel); color: var(--horno); font: 1rem/1.4 Arial, sans-serif; resize: vertical; }
+.admin-campo small { color: var(--horno-suave); font: 400 .8rem Arial, sans-serif; }
 .admin-producto-campos { display: flex; flex-wrap: wrap; align-items: end; gap: .1rem 1.2rem; }
 .admin-casilla { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: var(--horno); font: .92rem Arial, sans-serif; }
 .admin-casilla input { width: 20px; height: 20px; accent-color: var(--horno); }

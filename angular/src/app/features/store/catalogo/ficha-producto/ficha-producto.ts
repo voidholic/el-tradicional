@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, input, output, signal } from '@angular/core';
 import { ANCHOS, Producto, dinero, fotoDe, idDe, nombreCategoria } from '../../../../core/catalogo/producto';
+import { RouterLink } from '@angular/router';
 import { ControlCantidad } from '../../canasta/control-cantidad/control-cantidad';
 import { BotonFavorito } from '../boton-favorito';
 
@@ -20,7 +21,7 @@ const SIZES = '(max-width: 680px) calc(50vw - 23px), (max-width: 900px) calc(33v
   changeDetection: ChangeDetectionStrategy.OnPush,
   // Sin encapsulación: ficha-producto.css es copia del CSS del sitio React.
   encapsulation: ViewEncapsulation.None,
-  imports: [ControlCantidad, BotonFavorito],
+  imports: [RouterLink, ControlCantidad, BotonFavorito],
   templateUrl: './ficha-producto.html',
   styleUrl: './ficha-producto.css',
   host: {

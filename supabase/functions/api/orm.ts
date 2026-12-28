@@ -37,6 +37,7 @@ export const productosT = pgTable("productos", {
   cat_codigo: char("cat_codigo", { length: 6 }).notNull(),
   eti_codigo: char("eti_codigo", { length: 6 }),
   pro_nombre: varchar("pro_nombre", { length: 80 }).notNull(),
+  pro_descripcion: varchar("pro_descripcion", { length: 300 }),
   pro_foto: varchar("pro_foto", { length: 150 }).notNull(),
   pro_textoalternativo: varchar("pro_textoalternativo", { length: 200 }).notNull(),
   pro_disponible: boolean("pro_disponible").notNull(),

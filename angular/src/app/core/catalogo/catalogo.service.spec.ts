@@ -14,6 +14,10 @@ describe('Reglas del catálogo', () => {
     expect(p.destacado).toBe(false);
     expect(p.tamanos).toEqual([]);
     expect(p.etiqueta).toBeNull();
+    // Sin descripción, texto vacío; con ella, sin espacios de más.
+    expect(p.descripcion).toBe('');
+    expect(normalizar({ ...PAN, descripcion: '  Dorado por fuera. ' }).descripcion).toBe('Dorado por fuera.');
+    expect(normalizar({ ...PAN, descripcion: 42 }).descripcion).toBe('');
   });
 
   it('revisar rechaza lo mal escrito, con el nombre del producto', () => {

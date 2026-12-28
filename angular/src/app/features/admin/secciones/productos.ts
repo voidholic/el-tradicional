@@ -18,6 +18,7 @@ interface ProductoAdmin {
   categoria: string;
   disponible: boolean;
   destacado: boolean;
+  descripcion?: string;
   tamanos: { codigo: string; nombre: string; precio: number }[];
 }
 
@@ -66,6 +67,17 @@ function aPrecio(texto: string): number {
       </div>
       @if (api.error()) { <p [id]="idError()" class="admin-error" role="alert">{{ api.error() }}</p> }
     </form>
+    <!-- La descripción va aparte (otro botón): la que enseña /producto/:id. -->
+    <form class="admin-producto-descripcion" (ngSubmit)="describir()" (input)="texto.error.set('')" novalidate>
+      <label class="admin-campo admin-ancho"><span>Descripción<span class="sr-only"> de {{ p().nombre }}</span></span>
+        <textarea rows="2" maxlength="300" [formControl]="descripcion"
+                  [attr.aria-describedby]="'admin-desc-' + p().codigo + (texto.error() ? ' ' + idError() + '-desc' : '')"></textarea>
+        <small [id]="'admin-desc-' + p().codigo">La que se lee en la página del producto. Hasta 300 letras ({{ descripcion.value.length }}).</small>
+      </label>
+      @if (texto.error()) { <p [id]="idError() + '-desc'" class="admin-error" role="alert">{{ texto.error() }}</p> }
+      <button class="cuenta-pedido-otra admin-guardar" type="submit" [attr.aria-disabled]="sinCambio() || null"
+              [attr.aria-label]="'Guardar la descripción de ' + p().nombre">{{ texto.trabajando() ? 'Guardando…' : 'Guardar descripción' }}</button>
+    </form>
   `,
 })
 export class ProductoAdminItem implements OnInit {
@@ -73,6 +85,8 @@ export class ProductoAdminItem implements OnInit {
   readonly guardado = output<ProductoAdmin>();
 
   protected readonly api = new Llamada();
+  protected readonly texto = new Llamada();
+  protected readonly descripcion = new FormControl('', { nonNullable: true });
   protected readonly idError = computed(() => `admin-error-${this.p().codigo}`);
   protected form = new FormGroup({
     disponible: new FormControl(false, { nonNullable: true }),
@@ -86,6 +100,7 @@ export class ProductoAdminItem implements OnInit {
   ngOnInit(): void {
     const p = this.p();
     this.form.patchValue({ disponible: p.disponible, destacado: p.destacado });
+    this.descripcion.setValue(p.descripcion ?? '');
     for (const t of p.tamanos) this.form.controls.precios.addControl(t.codigo, new FormControl(Number(t.precio).toFixed(2), { nonNullable: true }));
   }
 
@@ -108,6 +123,20 @@ export class ProductoAdminItem implements OnInit {
     return !sucio || this.api.trabajando();
   }
 
+  protected sinCambio(): boolean {
+    return this.descripcion.value.trim() === (this.p().descripcion ?? '').trim() || this.texto.trabajando();
+  }
+
+  protected async describir(): Promise<void> {
+    if (this.sinCambio()) return;
+    const hecho = await this.texto.hacer<{ descripcion: string }>(`/admin/productos/${this.p().codigo}/descripcion`, 'PUT',
+      { texto: this.descripcion.value });
+    if (!hecho) return;
+    this.descripcion.setValue(hecho.datos.descripcion);
+    this.guardado.emit({ ...this.p(), descripcion: hecho.datos.descripcion });
+    this.avisos.avisar(hecho.datos.descripcion ? `Guardaste la descripción de ${this.p().nombre}.` : `Quitaste la descripción de ${this.p().nombre}.`);
+  }
+
   protected async guardar(): Promise<void> {
     if (this.apagado()) return;
     if (this.p().tamanos.some((t) => this.malo(t.codigo))) {
@@ -120,7 +149,7 @@ export class ProductoAdminItem implements OnInit {
     const hecho = await this.api.hacer<ProductoAdmin>(`/admin/productos/${this.p().codigo}`, 'PUT',
       { disponible: v.disponible, destacado: v.destacado, precios });
     if (!hecho) return;
-    this.guardado.emit(hecho.datos);
+    this.guardado.emit({ ...hecho.datos, descripcion: this.p().descripcion });
     this.avisos.avisar(`Guardaste ${this.p().nombre}.`);
   }
 }

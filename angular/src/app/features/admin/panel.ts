@@ -19,6 +19,7 @@ import { KardexAdmin } from './secciones/kardex';
 import { InsumosAdmin } from './secciones/insumos';
 import { RecetasAdmin } from './secciones/recetas';
 import { PagosAdmin } from './secciones/pagos';
+import { TiendaAdmin } from './secciones/tienda';
 import { AYUDA } from './comun/ayuda';
 import { EstadosPanel, MENU } from './comun/menu';
 
@@ -35,7 +36,7 @@ import { EstadosPanel, MENU } from './comun/menu';
   imports: [
     MarcoCuenta, RouterLink, AvisoSinPanel, ResumenAdmin, PedidosAdmin, ProductosAdmin, InventarioAdmin, ComprasAdmin,
     BodegaAdmin, ProduccionAdmin, AjustesAdmin, EquipoAdmin, FacturasAdmin, NominaAdmin, ContabilidadAdmin,
-    KardexAdmin, InsumosAdmin, RecetasAdmin, PagosAdmin,
+    KardexAdmin, InsumosAdmin, RecetasAdmin, PagosAdmin, TiendaAdmin,
   ],
   templateUrl: './panel.html',
   providers: [EstadosPanel],

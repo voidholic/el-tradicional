@@ -1,0 +1,37 @@
+/* ---- /producto/:id: la foto grande a la izquierda y lo demás a la derecha ----
+   En el teléfono, uno debajo del otro. Los colores, radios y letras son los
+   del resto del sitio (styles.css); el margen de arriba deja libre la
+   cabecera, como en la tienda. */
+.producto-pagina { width: min(1040px, calc(100% - 2 * var(--borde))); margin: 0 auto; padding: 108px 0 4rem; }
+.producto-volver { display: inline-flex; min-height: 44px; align-items: center; margin-bottom: 1rem; color: var(--horno); font: 700 .85rem var(--letra-texto); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.producto-cuerpo { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+
+.producto-foto { --crema-foto: color-mix(in srgb, var(--ambar) 18%, var(--masa)); position: relative; aspect-ratio: 4 / 3; overflow: hidden; padding: .6rem; background: var(--crema-foto); border-radius: var(--r-card); box-shadow: var(--shadow-contact); }
+.producto-foto.is-loading { background: var(--masa-carga); }
+.producto-foto img { width: 100%; height: 100%; border-radius: calc(var(--r-card) - 6px); object-fit: cover; }
+.producto-foto.image-unavailable::after { content: "Imagen no disponible"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--horno-suave); font: .9rem var(--letra-texto); }
+.producto-sello { position: absolute; top: 14px; left: 14px; z-index: 1; display: grid; width: 84px; height: 84px; padding: 10px; place-items: center; background: var(--horno); color: var(--papel); border-radius: 50%; font: 700 .7rem/1.15 var(--letra-texto); letter-spacing: .06em; text-align: center; text-transform: uppercase; transform: rotate(-10deg); }
+
+.producto-texto { display: flex; flex-direction: column; gap: .9rem; }
+.producto-categoria { color: var(--horno); font: 600 .72rem/1.3 var(--letra-texto); letter-spacing: .2em; text-transform: uppercase; }
+.producto-nombre { margin: 0; color: var(--horno); font: 500 clamp(2rem, 4.5vw, 3rem)/1.05 var(--letra-titulo); }
+.producto-descripcion { max-width: 46ch; margin: 0; color: var(--horno-suave); font: 1rem/1.6 var(--letra-texto); }
+
+.producto-tamanos { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; border: 0; }
+.producto-tamanos legend { margin-bottom: .5rem; padding: 0; color: var(--horno); font: 700 .85rem var(--letra-texto); }
+.producto-tamano { position: relative; display: inline-flex; min-height: 44px; align-items: center; gap: .5rem; padding: .4rem .9rem; background: var(--papel); border: 1px solid var(--horno); border-radius: var(--r-pill); color: var(--horno); cursor: pointer; font: .9rem var(--letra-texto); }
+.producto-tamano input { position: absolute; opacity: 0; pointer-events: none; }
+.producto-tamano.is-elegido { background: var(--horno); color: var(--papel); }
+.producto-tamano:has(input:focus-visible) { outline: 3px solid var(--horno); outline-offset: 3px; box-shadow: 0 0 0 5px var(--ambar); }
+.producto-tamano:has(input:disabled) { opacity: .55; cursor: not-allowed; }
+.producto-tamano small { font-size: .75rem; }
+
+.producto-comprar { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding-top: .9rem; border-top: 1px dashed var(--masa-linea); }
+.producto-precio { color: var(--horno); font: 600 1.8rem var(--letra-titulo); }
+.producto-agotado { color: var(--horno); font: 700 .85rem var(--letra-texto); }
+.producto-quedan { margin: 0; color: var(--ambar-texto); font: 700 .85rem var(--letra-texto); }
+
+@media (max-width: 760px) {
+  .producto-pagina { padding-top: 88px; }
+  .producto-cuerpo { grid-template-columns: 1fr; }
+}

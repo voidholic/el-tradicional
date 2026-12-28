@@ -15,6 +15,8 @@ export interface Producto {
   precio: number;
   foto: string; // raíz del archivo: "assets/img/productos/pan-redondo"
   alt: string;
+  // Lo que dice la página del producto (/producto/:id); '' o sin ella, no hay.
+  descripcion?: string;
   // Se vende y queda algo hoy. Sin existencia es "Agotado por hoy".
   disponible: boolean;
   // Cuánto queda hoy (null: no se sabe, como con el catálogo de respaldo).

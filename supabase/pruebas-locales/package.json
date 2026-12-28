@@ -13,7 +13,8 @@
     "probar-inventario": "node inventario.mjs",
     "probar-ligar": "node ligar-cuenta.mjs",
     "probar-produccion": "node produccion-receta.mjs",
-    "probar-venta": "node venta-factura.mjs"
+    "probar-venta": "node venta-factura.mjs",
+    "probar-tienda": "node tienda-y-producto.mjs"
   },
   "devDependencies": {
     "bcryptjs": "3.0.2",

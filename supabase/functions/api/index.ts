@@ -59,6 +59,8 @@ function aProducto(f: any, quedan: Map<string, number>) {
     destacado: f.pro_destacado,
     foto: f.pro_foto,
     alt: f.pro_textoalternativo,
+    // Lo que dice la página del producto (/producto/:id); se escribe en el panel.
+    descripcion: f.pro_descripcion ?? "",
     disponible: f.pro_disponible,
     ...(f.etiquetas ? { etiqueta: { color: f.etiquetas.eti_color, texto: f.etiquetas.eti_texto } } : {}),
     ...(unico ? {} : { tamanos }),
@@ -571,6 +573,17 @@ Deno.serve(async (req) => {
     });
   }
 
+  // RUTA: GET /tienda -> { nombre, whatsapp } del local (sin sesión). El
+  // número se cambia en el panel (sección Tienda); el navegador lo reusa 5 min.
+  if (req.method === "GET" && ruta === "/tienda") {
+    const { data, error } = await base.rpc("fn_tienda_contacto");
+    if (error || !data) return responder(h, 500, { error: "Algo falló en el servidor." });
+    return new Response(JSON.stringify(data), {
+      status: 200,
+      headers: { ...h, "Cache-Control": "public, max-age=300" },
+    });
+  }
+
   // RUTA: POST /auth/login -> el token propio
   if (req.method === "POST" && ruta === "/auth/login") {
     return entrar(h, await req.json().catch(() => null));
@@ -897,6 +910,16 @@ Deno.serve(async (req) => {
       return llamar("fn_admin_ajuste_estado", { p_ajuste: ajuste[1], p_estado: c.estado });
     }
 
+    // TIENDA (tienda.gestionar, solo el Administrador).
+    // GET /admin/tienda -> { codigo, nombre, whatsapp, canton, actualizada, quien }
+    if (req.method === "GET" && ruta === "/admin/tienda") return llamar("fn_admin_tienda", {});
+    // PUT /admin/tienda { whatsapp } -> lo cambia (0991234567 o +593 99 123 4567)
+    if (req.method === "PUT" && ruta === "/admin/tienda") {
+      const c = await req.json().catch(() => null);
+      if (typeof c?.whatsapp !== "string") return responder(h, 400, { error: "Falta el número de WhatsApp." });
+      return llamar("fn_admin_tienda_editar", { p_datos: { whatsapp: c.whatsapp } });
+    }
+
     // EQUIPO (usuarios.gestionar, solo el Administrador).
     // GET /admin/equipo -> { empleados, cargos, cantones }
     if (req.method === "GET" && ruta === "/admin/equipo") return llamar("fn_admin_equipo", {});
@@ -995,6 +1018,14 @@ Deno.serve(async (req) => {
       const cuerpo = await req.json().catch(() => null);
       if (typeof cuerpo?.estado !== "string") return responder(h, 400, { error: "Falta el estado." });
       return llamar("fn_admin_pedido_estado", { p_numero: pedido[1], p_estado: cuerpo.estado });
+    }
+
+    // PUT /admin/productos/PRO001/descripcion { texto } -> la descripción ('' la borra).
+    const describir = ruta.match(/^\/admin\/productos\/(PRO\d{3})\/descripcion$/);
+    if (req.method === "PUT" && describir) {
+      const c = await req.json().catch(() => null);
+      if (typeof c?.texto !== "string") return responder(h, 400, { error: "Falta la descripción." });
+      return llamar("fn_admin_producto_describir", { p_producto: describir[1], p_texto: c.texto });
     }
 
     // PUT /admin/productos/PRO001 { disponible, destacado, precios } -> guarda
