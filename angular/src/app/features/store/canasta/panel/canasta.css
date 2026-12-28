@@ -151,6 +151,10 @@ body:has(.canasta-panel.is-open) .deshacer-barra { right: 16px; left: auto; bott
    del pie, mide 60, u 80 con dos renglones) y algo de aire para el anillo,
    y el foco se trae por encima de ella. */
 body:has(.deshacer-barra:not([hidden])) .canasta-panel.is-open .canasta-cuerpo { padding-bottom: 136px; scroll-padding-bottom: 136px; }
+/* Con la hoja de Entrar (o la de vaciar) abierta, la barra tapaba su texto en
+   el telefono. Mientras esta la hoja no se puede usar (es inert), asi que se
+   esconde; al cerrar la hoja vuelve, si su reloj no se acabo. */
+body:has(:is(.pide-cuenta, .confirmar-vaciar):not([hidden])) .deshacer-barra { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .deshacer-barra, body:has(.canasta-panel.is-open) .deshacer-barra { animation: none; }
 }

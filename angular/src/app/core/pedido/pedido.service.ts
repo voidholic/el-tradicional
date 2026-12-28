@@ -60,6 +60,16 @@ export class PedidoService {
     this.ponerRecibo(recibo);
   }
 
+  // Al cerrar sesión: la canasta, la entrega y la factura vuelven a vacías y
+  // se borran de este equipo, para que quien lo use después no vea lo del
+  // anterior. Lo guardado en la cuenta (la canasta predeterminada) no se toca.
+  vaciarAlSalir(): void {
+    this.estado.set({ ...leerPedidoGuardado(null), borrado: null, cambios: this.estado().cambios + 1 });
+    this.almacen.borrar(CLAVE_PEDIDO);
+    this.almacen.olvidarGuardado();
+    this.guardadoEn.set(null);
+  }
+
   // Cómo fue el correo del comprobante. Si ya hay otro recibo, no se toca.
   anotarCorreo(numero: string, envioCorreo: Recibo['envioCorreo']): void {
     const r = this.recibo();

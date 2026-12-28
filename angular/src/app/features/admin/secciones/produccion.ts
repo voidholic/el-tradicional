@@ -3,7 +3,6 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { dinero } from '../../../core/catalogo/producto';
 import { marcaBonita } from '../../../core/pedido/pedido';
-import { AvisosService } from '../../../core/avisos.service';
 import { Llamada, cargar, numero } from '../comun/admin';
 import { LineaReceta, consumoDeTanda, cant, documentoClaro, numeroDe } from '../comun/inventario';
 import { Seccion } from '../comun/seccion';
@@ -97,7 +96,6 @@ export class RegistrarTanda implements OnInit {
   });
   protected readonly noAlcanza = computed(() => this.consumo().some((c) => c.falta > 0));
   protected readonly bajos = computed(() => this.consumo().filter((c) => c.bajoMinimo).length);
-  private readonly avisos = inject(AvisosService);
   private readonly cantidad = viewChild.required<ElementRef<HTMLElement>>('cantidad');
   private readonly destroy = inject(DestroyRef);
 
@@ -129,9 +127,10 @@ export class RegistrarTanda implements OnInit {
     const d = hecho.datos;
     const bajos = d.bajoMinimo?.length ? ` Bajo el mínimo: ${d.bajoMinimo.map((b) => `${b.nombre} (${numero(b.hay)} de ${numero(b.minimo)} ${b.unidad})`).join(', ')}.` : '';
     const costo = d.costoTotal !== null && d.costoTotal !== undefined ? ` Costó ${dinero(+d.costoTotal)}.` : '';
-    this.avisos.avisar(`Registraste ${cantidad.trim()} de ${nombre}.${costo}${bajos}`);
     this.form.controls.cantidad.setValue('');
-    this.resultado.set(`Registraste ${cantidad.trim()} de ${nombre} (${d.codigo}).${costo}${bajos}`);
+    // Solo la nota de la tarjeta (role="status", se anuncia): el aviso de
+    // arriba decía lo mismo otra vez.
+    this.resultado.set(`Registraste ${cantidad.trim()} de ${nombre} (${documentoClaro(d.codigo)}).${costo}${bajos}`);
     this.registrada.emit();
   }
 }

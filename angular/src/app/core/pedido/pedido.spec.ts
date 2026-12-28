@@ -81,4 +81,21 @@ describe('Lo guardado en localStorage', () => {
     expect(TestBed.inject(PedidoService).unidades()).toBe(1);
     localStorage.removeItem(CLAVE_PEDIDO);
   });
+
+  it('al cerrar sesión la canasta, la entrega y lo guardado quedan vacíos en este equipo', () => {
+    localStorage.removeItem(CLAVE_PEDIDO);
+    const pedido = TestBed.inject(PedidoService);
+    pedido.hacer(pan);
+    pedido.hacer({ tipo: 'entrega', campo: 'direccion', valor: 'Av. Principal' });
+    expect(localStorage.getItem(CLAVE_PEDIDO)).not.toBeNull();
+    pedido.vaciarAlSalir();
+    expect(pedido.unidades()).toBe(0);
+    expect(pedido.entrega().direccion).toBe('');
+    expect(pedido.borrado()).toBeNull();
+    expect(pedido.guardadoEn()).toBeNull();
+    expect(localStorage.getItem(CLAVE_PEDIDO)).toBeNull();
+    // Otra visita arranca vacía.
+    TestBed.resetTestingModule();
+    expect(TestBed.inject(PedidoService).unidades()).toBe(0);
+  });
 });

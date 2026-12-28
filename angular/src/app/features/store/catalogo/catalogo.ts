@@ -62,6 +62,9 @@ interface VistaRecordada {
 })
 export class Catalogo implements AfterViewInit {
   readonly categoria = input<string>();
+  // ?orden=precio-asc: el orden elegido va en la dirección (se puede
+  // compartir, recargar o volver con Atrás). "Recomendados" no se escribe.
+  readonly ordenDeLaDireccion = input<string | undefined>(undefined, { alias: 'orden' });
 
   private readonly catalogo = inject(CatalogoService);
   // Sin la API, el catálogo sale del respaldo: puede decir "disponible" a
@@ -202,6 +205,12 @@ export class Catalogo implements AfterViewInit {
         categoria: VISTA, orden: this.orden(), soloDisponibles: this.soloDisponibles(), subcategoria: this.subcategoria(),
       });
     });
+    // El orden de la dirección manda sobre el recordado (un enlace compartido
+    // o Atrás). Se comprueba: es texto que cualquiera puede escribir.
+    effect(() => {
+      const o = this.ordenDeLaDireccion();
+      if (o && ORDENES.some(([v]) => v === o)) this.orden.set(o);
+    });
     // El título de la pestaña sigue a la categoría.
     effect(() => {
       const filtro = this.nombreFiltro();
@@ -255,6 +264,10 @@ export class Catalogo implements AfterViewInit {
   ngAfterViewInit(): void {
     const filtro = this.nombreFiltro();
     this.vista.entrar(filtro ? `${filtro} · Catálogo | El Tradicional` : `${TITULO_CATALOGO} | El Tradicional`, this.tituloRef().nativeElement);
+    // Un orden recordado en la pestaña también va a la dirección.
+    if (this.orden() !== 'recomendados' && this.ordenDeLaDireccion() !== this.orden()) {
+      void this.router.navigate([], { queryParams: this.consulta(), replaceUrl: true });
+    }
   }
 
   // ---- Lo que se toca --------------------------------------------------------
@@ -262,11 +275,17 @@ export class Catalogo implements AfterViewInit {
   // entrada al historial (replaceUrl), como en React.
   protected alSub(sub: string): void {
     this.animarEntrada();
-    void this.router.navigate(sub === 'todas' ? ['/tienda'] : ['/tienda', sub], { replaceUrl: true });
+    void this.router.navigate(sub === 'todas' ? ['/tienda'] : ['/tienda', sub], { replaceUrl: true, queryParams: this.consulta() });
+  }
+
+  // La consulta de la dirección con el orden puesto (nada si es el de siempre).
+  private consulta(): { orden?: string } {
+    return this.orden() === 'recomendados' ? {} : { orden: this.orden() };
   }
 
   protected alOrden(valor: string): void {
     this.orden.set(valor);
+    void this.router.navigate([], { queryParams: this.consulta(), replaceUrl: true });
     this.animarEntrada();
     this.avisos.avisar(ORDEN_DICHO[valor] ?? '');
   }
