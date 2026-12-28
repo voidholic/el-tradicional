@@ -7,7 +7,7 @@ import { routes } from '../../app.routes';
 import { environment } from '../../../environments/environment';
 import { authInterceptor } from './auth.interceptor';
 import { AuthService } from './auth.service';
-import { tokenDePrueba } from './jwt.spec';
+import { tokenDePrueba } from './token-de-prueba';
 
 const API = environment.apiUrl;
 const CUENTA = { nombre: 'Ana Pérez', correo: 'ana@correo.com', telefono: '991234567', direccion: 'Calle 1', metodo: 'efectivo' };

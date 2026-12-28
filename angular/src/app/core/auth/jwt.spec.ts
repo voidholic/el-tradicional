@@ -1,9 +1,5 @@
 import { leerToken, tokenVigente } from './jwt';
-
-// Un token de prueba: cabecera y carga en base64url, sin firma real (la
-// firma la mira la API, no la página).
-const b64 = (o: object) => btoa(JSON.stringify(o)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-export const tokenDePrueba = (carga: object) => `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64(carga)}.firma`;
+import { tokenDePrueba } from './token-de-prueba';
 
 describe('jwt (leer el token)', () => {
   const ahora = Date.now();
