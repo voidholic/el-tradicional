@@ -81,6 +81,30 @@ describe('La sesión (AuthService, interceptor y guards)', () => {
     expect(guardado.length).toBeGreaterThan(0);
   });
 
+  it('al salir se borran los datos de contacto del equipo, y al entrar se vuelven a llenar desde la cuenta', async () => {
+    const auth = TestBed.inject(AuthService);
+    const entrar = async () => {
+      const r = auth.entrar('ana@correo.com', 'Clave123');
+      (await vi.waitFor(() => http.expectOne(`${API}/auth/login`))).flush({ token: token(), expira: 3600, roles: ['Cliente'] });
+      (await vi.waitFor(() => http.expectOne(`${API}/cuenta`))).flush(CUENTA);
+      await r;
+    };
+    const copia = () => JSON.parse(localStorage.getItem('eltradicional-cuenta') ?? 'null');
+
+    await entrar();
+    expect(copia()?.correo).toBe('ana@correo.com');
+
+    await auth.salir();
+    expect(localStorage.getItem('eltradicional-cuenta')).toBeNull();
+    // Solo queda el sí de "hubo cuenta", sin datos: se sigue ofreciendo entrar.
+    expect(localStorage.getItem('eltradicional-hubo-cuenta')).toBe('true');
+    expect(JSON.stringify({ ...localStorage })).not.toContain('ana@correo.com');
+    expect(auth.hayCuenta()).toBe(true);
+
+    await entrar();
+    expect(copia()).toEqual({ nombre: 'Ana Pérez', correo: 'ana@correo.com', telefono: '991234567', direccion: 'Calle 1', metodo: 'efectivo' });
+  });
+
   it('el 401 del login es "no entra" y no cierra nada', async () => {
     await ir('/cuenta/entrar');
     escribir('#cuenta-entrar-correo', 'ana@correo.com');

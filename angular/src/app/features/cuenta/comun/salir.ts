@@ -20,7 +20,7 @@ export function cerrarSesion() {
     const ruta = router.url.split(/[?#]/)[0];
     void auth.salir();
     pedido.vaciarAlSalir();
-    avisos.avisar(`Cerraste la sesión de ${nombre}. La canasta quedó vacía en este equipo.`);
+    avisos.avisar(`Cerraste la sesión de ${nombre}. La canasta y tus datos de contacto ya no quedan en este equipo.`);
     if (ruta === '/') return false;
     void router.navigateByUrl('/', { replaceUrl: ruta.startsWith('/cuenta') || ruta.startsWith('/confirmar') });
     return true;

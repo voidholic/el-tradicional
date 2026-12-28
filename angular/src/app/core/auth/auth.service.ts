@@ -66,6 +66,9 @@ export type Entrada = { hecho: 'dentro'; nombre: string; direccion: string } | {
 export type SinVerificar = { sinVerificar: string; texto: string };
 
 const CLAVE_CUENTA = 'eltradicional-cuenta';
+// Solo un sí: en este equipo ya hubo una cuenta (para ofrecer "Iniciar sesión"
+// antes que "Crear cuenta"). No guarda ningún dato de la persona.
+const CLAVE_HUBO_CUENTA = 'eltradicional-hubo-cuenta';
 const CLAVE_PENDIENTE = 'eltradicional-pendiente';
 const CLAVE_ENVIO = 'eltradicional-envio-clave';
 const TOKEN = 'token';
@@ -142,7 +145,7 @@ export class AuthService {
   // vale la copia local. Nunca falla: sin sesión se empieza fuera.
   async restaurar(): Promise<void> {
     const copia = leerCopia(this.almacen.leer(CLAVE_CUENTA));
-    this.hayCuenta.set(!!copia);
+    this.hayCuenta.set(!!copia || this.almacen.leer<boolean>(CLAVE_HUBO_CUENTA) === true);
     this.envioClave = Number(this.almacen.leerPestana(CLAVE_ENVIO)) || 0;
     let token = await this.almacen.leerSeguro(TOKEN);
     if (token && !tokenVigente(token)) {
@@ -331,9 +334,10 @@ export class AuthService {
     }
   }
 
-  // Se sale al momento, sin red también: se borran el token cifrado y su
-  // clave. La copia de los datos se queda para ofrecer entrar otra vez. Las
-  // demás pestañas salen también (avisar = false es cuando otra ya avisó).
+  // Se sale al momento, sin red también: se borran el token cifrado, su clave
+  // y la copia de los datos de contacto (al entrar se vuelve a llenar desde
+  // /cuenta). Queda solo el sí de "hubo cuenta". Las demás pestañas salen
+  // también (avisar = false es cuando otra ya avisó).
   async salir(avisar = true): Promise<void> {
     const habia = !!this.token();
     this.token.set(null);
@@ -341,6 +345,8 @@ export class AuthService {
     this.olvidarPendiente();
     this.recuperacion.set(null);
     await this.almacen.vaciarSeguro();
+    if (this.almacen.leer(CLAVE_CUENTA) !== null) this.almacen.guardar(CLAVE_HUBO_CUENTA, true);
+    this.almacen.borrar(CLAVE_CUENTA);
     if (avisar && habia) this.canal?.postMessage({ tipo: 'salio' } satisfies MensajeSesion);
   }
 
