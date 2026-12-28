@@ -39,7 +39,8 @@ describe('La página de cada producto y el orden en la dirección', () => {
     fixture = TestBed.createComponent(App);
     pagina = fixture.nativeElement as HTMLElement;
   });
-  afterEach(() => localStorage.removeItem(CLAVE_PEDIDO));
+  // El orden elegido se recuerda en la pestaña: no se lo deja a la prueba siguiente.
+  afterEach(() => { localStorage.removeItem(CLAVE_PEDIDO); sessionStorage.clear(); });
 
   const $ = <T extends HTMLElement = HTMLElement>(sel: string) => pagina.querySelector<T>(sel);
 

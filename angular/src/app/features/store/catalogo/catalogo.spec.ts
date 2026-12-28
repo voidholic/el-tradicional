@@ -22,6 +22,8 @@ describe('Catálogo (/tienda)', () => {
 
   // Abre la dirección con la app entera y la API respondiendo PRODUCTOS.
   async function abrir(url: string) {
+    // Sin orden ni filtros recordados de otra prueba (se guardan en la pestaña).
+    sessionStorage.clear();
     TestBed.configureTestingModule({
       providers: [provideRouter(routes, withComponentInputBinding()), provideHttpClient(), provideHttpClientTesting()],
     });
