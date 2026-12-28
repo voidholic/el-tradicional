@@ -17,8 +17,8 @@ const config = {
   // Para guardar direccion y forma de pago en la cuenta de Auth (/cuenta).
   claveServicio: process.env.SUPABASE_SERVICE_ROLE_KEY || '',
   // Quien puede llamar desde un navegador (CORS). Un * vale por un trozo de
-  // nombre: https://*--el-tradicional-panaderia.netlify.app
-  origenes: lista(process.env.ORIGENES_PERMITIDOS || 'https://voidholic.github.io,https://el-tradicional-panaderia.netlify.app,https://*--el-tradicional-panaderia.netlify.app'),
+  // nombre: https://*--el-tradicional-angular.netlify.app
+  origenes: lista(process.env.ORIGENES_PERMITIDOS || 'https://voidholic.github.io,https://el-tradicional-angular.netlify.app,https://*--el-tradicional-angular.netlify.app'),
 };
 
 export { config };

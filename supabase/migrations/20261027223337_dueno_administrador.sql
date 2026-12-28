@@ -1,4 +1,8 @@
-SELECT FN_USUARIOS_GUARDAR('00000000-0000-0000-0000-000000000000'::uuid, 'retirado.correo2@ejemplo.invalid', 'otra persona', 'Retirado', '0900000003');
-UPDATE USUARIOS
-   SET ROL_Codigo = (SELECT ROL_Codigo FROM ROLES WHERE ROL_Nombre = 'Administrador')
- WHERE USU_CodigoAuth = '00000000-0000-0000-0000-000000000000';;
+-- La cuenta del dueño como Administrador. Esta migración ponía como dueño una
+-- cuenta que ya no es del proyecto (28 de diciembre de 2026). En la base de
+-- producción ya está aplicada; en una base nueva no hace nada, y el
+-- Administrador se asigna a mano:
+--   UPDATE USUARIOS
+--      SET ROL_Codigo = (SELECT ROL_Codigo FROM ROLES WHERE ROL_Nombre = 'Administrador')
+--    WHERE USU_Correo = '<correo del dueño>';
+SELECT 1;

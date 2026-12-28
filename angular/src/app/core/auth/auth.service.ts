@@ -11,7 +11,7 @@ import { leerToken, tokenVigente } from './jwt';
 
 // ---- La cuenta y la sesión ----------------------------------------------------
 // El único que sabe si hay sesión. Habla con /auth/* de la API (login propio
-// con JWT, sección 9 de MIGRACION_ANGULAR.md) y con /cuenta para los datos.
+// con JWT HS256) y con /cuenta para los datos.
 // Como frontend/src/estado/SesionProvider.jsx, con los mismos textos; la
 // diferencia es que React habla con Supabase Auth y aquí todo pasa por la API.
 //
@@ -125,7 +125,7 @@ export class AuthService {
 
   constructor() {
     this.canal?.addEventListener('message', (e: MessageEvent) => { if (esMensaje(e.data)) void this.alOirOtraPestana(e.data); });
-    // Al navegar se mira si el token venció (sección 4 de MIGRACION_ANGULAR.md).
+    // Al navegar se mira si el token venció.
     this.router.events.pipe(filter((e) => e instanceof NavigationStart)).subscribe(() => {
       if (this.token() && !tokenVigente(this.token())) void this.salir();
     });

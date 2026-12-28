@@ -1,13 +1,11 @@
 {
   "name": "el-tradicional-repo",
   "private": true,
-  "description": "Atajos desde la raiz: el sitio vive en frontend/ y la API en backend/, cada uno con sus dependencias.",
+  "description": "Atajos desde la raiz: el sitio vive en angular/ y el backend Express en backend/, cada uno con sus dependencias.",
   "scripts": {
-    "instalar": "npm ci --prefix frontend",
-    "dev": "npm run dev --prefix frontend",
-    "build": "npm run build --prefix frontend",
-    "preview": "npm run preview --prefix frontend",
-    "probar": "npm run probar --prefix frontend --",
-    "paginas": "npm run paginas --prefix frontend"
+    "instalar": "npm ci --prefix angular",
+    "dev": "npm start --prefix angular",
+    "build": "npm run build --prefix angular",
+    "probar": "npm test --prefix angular -- --watch=false"
   }
 }

@@ -14,8 +14,8 @@ import { SignJWT } from 'jose';
 import { levantarBase } from './baseLocal.mjs';
 
 const SECRETO = 'secreto-solo-para-las-pruebas-de-el-tradicional';
-const NETLIFY = 'https://el-tradicional-panaderia.netlify.app';
-const CATALOGO = JSON.parse(readFileSync(new URL('../../frontend/data/productos.json', import.meta.url), 'utf8')).productos;
+const NETLIFY = 'https://el-tradicional-angular.netlify.app';
+const CATALOGO = JSON.parse(readFileSync(new URL('../../angular/src/app/core/catalogo/productos-respaldo.json', import.meta.url), 'utf8')).productos;
 
 let base; let api; let auth; let URL_API;
 const metadatos = new Map(); // id de Auth -> user_metadata
@@ -75,7 +75,7 @@ before(async () => {
   process.env.SUPABASE_URL = `http://127.0.0.1:${auth.address().port}`;
   process.env.SUPABASE_JWT_SECRET = SECRETO;
   process.env.SUPABASE_SERVICE_ROLE_KEY = 'clave-de-servicio-de-prueba';
-  process.env.ORIGENES_PERMITIDOS = `${NETLIFY},https://*--el-tradicional-panaderia.netlify.app`;
+  process.env.ORIGENES_PERMITIDOS = `${NETLIFY},https://*--el-tradicional-angular.netlify.app`;
   // La app se carga despues de poner el entorno: config.js lo lee al cargarse.
   const { default: app } = await import('../src/app.js');
   api = await new Promise((listo) => { const s = app.listen(0, '127.0.0.1', () => listo(s)); });
@@ -106,9 +106,9 @@ describe('middlewares', () => {
   test('CORS: deja a Netlify, a sus vistas previas y a localhost; no a otro sitio', async () => {
     const origen = async (o) => (await pedir('/api/salud', { cabeceras: { Origin: o } })).cabeceras.get('access-control-allow-origin');
     assert.equal(await origen(NETLIFY), NETLIFY);
-    assert.equal(await origen('https://efra--el-tradicional-panaderia.netlify.app'), 'https://efra--el-tradicional-panaderia.netlify.app');
+    assert.equal(await origen('https://efra--el-tradicional-angular.netlify.app'), 'https://efra--el-tradicional-angular.netlify.app');
     assert.equal(await origen('http://localhost:5173'), 'http://localhost:5173');
-    assert.equal(await origen('https://el-tradicional-panaderia.netlify.app.malo.com'), null);
+    assert.equal(await origen('https://el-tradicional-angular.netlify.app.malo.com'), null);
   });
 
   test('CORS: la pregunta previa permite PATCH y DELETE con Authorization', async () => {
@@ -171,7 +171,7 @@ describe('autenticacion y autorizacion (JWT)', () => {
 });
 
 describe('GET publicos: el catalogo y las categorias', () => {
-  test('GET /api/productos: 200, el mismo catalogo que frontend/data/productos.json', async () => {
+  test('GET /api/productos: 200, el mismo catalogo que el respaldo de Angular', async () => {
     const r = await pedir('/api/productos');
     assert.equal(r.estado, 200);
     assert.equal(r.cabeceras.get('cache-control'), 'public, max-age=60');

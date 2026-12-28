@@ -3,7 +3,7 @@
 node_modules/
 dist/
 
-# Las variables de cada maquina (frontend/ y backend/) no van al repo: lo que
+# Las variables de cada maquina (backend/ y supabase/) no van al repo: lo que
 # hace falta saber esta en cada .env.example.
 .env
 .env.*

@@ -5,9 +5,9 @@ de Supabase que ya existe. No crea ni cambia tablas: se adapta a la base
 (`bd/BD_EL_TRADICIONAL.sql`). Se despliega en **Render** (Web Service gratis,
 `render.yaml` en la raíz del repo).
 
-Mientras no tenga `DATABASE_URL`, el sitio (`frontend/`) sigue usando la Edge
-Function `supabase/functions/api`. El cambio es una sola variable del
-frontend: `VITE_API_URL=https://<servicio>.onrender.com/api`.
+Es una API aparte de la que usa el sitio (la Edge Function
+`supabase/functions/api`): sirve el catálogo y el CRUD de productos contra la
+misma base, para quien la llame (por ejemplo, desde Postman o curl).
 
 ## Cómo está repartido
 
@@ -36,7 +36,7 @@ pruebas/
   api.test.mjs        24 pruebas de la API contra esa base (node:test)
 ```
 
-Capas: **presentación** (el sitio en `frontend/`) → **lógica de negocio**
+Capas: **presentación** (quien llama a la API: el navegador, Postman, curl) → **lógica de negocio**
 (rutas, middlewares, controladores y validaciones de Express, más las
 funciones `FN_*` de la base) → **datos** (modelos de Prisma y PostgreSQL).
 
@@ -48,7 +48,7 @@ trae su token en `Authorization: Bearer <jwt>`.
 | Método y ruta | Qué hace | Sesión | Códigos |
 |---|---|---|---|
 | `GET /api/salud` | La API está arriba (no toca la base) | No | 200 |
-| `GET /api/productos` | El catálogo, con la forma de `frontend/data/productos.json`. Filtros `?categoria=panes&disponible=true` | No | 200, 400 |
+| `GET /api/productos` | El catálogo, con la forma de `angular/src/app/core/catalogo/productos-respaldo.json`. Filtros `?categoria=panes&disponible=true` | No | 200, 400 |
 | `GET /api/productos/:codigo` | Un producto (`PRO001`) | No | 200, 404 |
 | `POST /api/productos` | Crea un producto con sus tamaños | Permiso `productos.gestionar` | 201 (+ `Location`), 400, 401, 403, 409 |
 | `PUT /api/productos/:codigo` | Lo reemplaza entero | Igual | 200, 400, 401, 403, 404, 409 |
@@ -91,7 +91,7 @@ para mirarla o para `prisma db pull` sin Supabase.
   `permisos` por `roles_permisos`; `roles` 1:N `usuarios`.
 - **Migraciones**: solo `0_base`, la base tal como es (baseline). Nunca se
   corre `prisma migrate dev` ni `migrate deploy` contra Supabase: cambiaría
-  tablas que son de otra persona. Los `CHECK`, triggers, vistas y funciones no los
+  las tablas de producción. Los `CHECK`, triggers, vistas y funciones no los
   representa Prisma; siguen en `bd/` y en `supabase/migrations/`.
 - Cada escritura de productos fija `app.usuario` en su transacción: el
   trigger de `AUDITORIAS` anota quién hizo el cambio.
@@ -131,5 +131,6 @@ para mirarla o para `prisma db pull` sin Supabase.
 
 `render.yaml` (en la raíz) describe el servicio: plan gratis, carpeta
 `backend`, `npm ci --include=dev && npm run generar`, `npm start` y
-`/api/salud` para revisar que esté arriba. Los pasos exactos, con lo que
-pone otra persona, están en `PENDIENTES.md`.
+`/api/salud` para revisar que esté arriba. En el panel de Render van
+`DATABASE_URL` (el pooler de Supabase, puerto 6543) y
+`SUPABASE_SERVICE_ROLE_KEY`; las demás están en `render.yaml`.

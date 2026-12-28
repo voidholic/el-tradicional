@@ -21,7 +21,7 @@ services:
       - key: SUPABASE_URL
         value: https://atzeksjbvrxmyhiyzidy.supabase.co
       - key: ORIGENES_PERMITIDOS
-        value: https://voidholic.github.io,https://el-tradicional-panaderia.netlify.app,https://*--el-tradicional-panaderia.netlify.app
+        value: https://voidholic.github.io,https://el-tradicional-angular.netlify.app,https://*--el-tradicional-angular.netlify.app
       - key: DATABASE_URL
         sync: false
       - key: SUPABASE_SERVICE_ROLE_KEY

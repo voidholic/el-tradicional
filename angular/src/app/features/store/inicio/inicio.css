@@ -19,10 +19,8 @@
 
 .portada-rejilla { display: grid; grid-template-columns: 1.2fr .8fr; gap: 3rem; align-items: center; padding-block: 2rem 2.6rem; }
 .portada-llegar { min-height: 44px; border-width: 1.5px; }
-/* (Aqui React tiene ".portada-frase { font-style: normal; }", pero no hace
-   efecto alli: .frase, que va despues en el mismo archivo, la deja en
-   cursiva. Se quita para que Angular se vea igual que el sitio publicado.
-   Anotado en MIGRACION_ANGULAR.md 10.4.) */
+/* (".portada-frase { font-style: normal; }" no va: .frase, que viene
+   despues, la dejaria en cursiva igual.) */
 /* "Nuestros panes" lleva la hogaza blanca con contorno horno. El filete
    punteado de dentro se quito el 29 de octubre de 2026: a 1,5 px los puntos
    salian desiguales y se veia sucio. */

@@ -12,8 +12,7 @@
 //   npm run probar-fase3
 //
 // Crea cuentas de prueba nuevas en cada corrida (solo en la base local) y
-// no borra nada. Las secciones y su relacion con las 10 pruebas de 10.4
-// estan en MIGRACION_ANGULAR.md.
+// no borra nada.
 // =====================================================================
 import { CT_FN, conHash, hashesEnAuditorias, pausa, prueba, registro, respuestas, resultados } from './fase3/comun.mjs';
 

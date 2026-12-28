@@ -1,10 +1,9 @@
 # El Tradicional en Angular
 
 La tienda de la panadería (catálogo, canasta, cuenta, pedido y pago simulado)
-y el panel de quien atiende (`/admin`), migrados del sitio React de
-`frontend/`. Usa la misma API (la Edge Function `api` de Supabase) y la misma
-base. El detalle de la migración, paso a paso, está en
-`../MIGRACION_ANGULAR.md`, sección 10.
+y el panel de quien atiende (`/admin`). Habla con la Edge Function `api` de
+Supabase. Empezó como migración de un sitio React anterior, que ya no está en
+el repo.
 
 - Angular 22 con componentes standalone, señales, OnPush y sin zone.js.
 - Rutas perezosas: cada página es su propio paquete; el panel (126 kB) solo se
@@ -59,9 +58,9 @@ salen a internet: llegan a mailpit. Para apagar todo: `npm run apagar` en
 npm run build        # ng build: dist/el-tradicional/browser
 ```
 
-El build de producción no debe dar avisos. Netlify lo publica con
-`netlify.toml`, desde la rama `main` del fork. La rama `angular` no publica
-nada.
+El build de producción no debe dar avisos. Desde la rama `main`, Netlify lo
+publica con `netlify.toml` y el CI lo sube a GitHub Pages (con
+`--base-href /El_Tradicional/`). La rama `efra` no publica nada.
 
 ## Probarlo
 
@@ -116,18 +115,16 @@ src/environments/         la dirección de la API: publicada, producción o loca
 pruebas/                  las pruebas en Chrome (arriba)
 ```
 
-Equivalencia de rutas con el sitio React:
+Las rutas:
 
-| React | Angular |
+| Página | Ruta |
 | --- | --- |
-| `index.html` | `/` |
-| `nosotros.html`, `contacto.html` | `/nosotros`, `/contacto` |
-| `tienda.html`, `tienda.html?c=panes` | `/tienda`, `/tienda/panes` |
-| `confirmar.html`, `comprobante.html` | `/confirmar`, `/comprobante` |
-| `cuenta.html`, `entrar.html`, `crear-cuenta.html`, `verificar.html`, `recuperar.html` | `/cuenta`, `/cuenta/entrar`, `/cuenta/crear`, `/cuenta/verificar`, `/cuenta/recuperar` |
-| `mis-pedidos.html`, `favoritos.html`, `canasta-fija.html`, `pago.html` | `/cuenta/pedidos`, `/cuenta/favoritos`, `/cuenta/canasta`, `/cuenta/pago` |
-| `admin.html` | `/admin` y `/admin/<sección>` |
+| Inicio, nosotros, contacto | `/`, `/nosotros`, `/contacto` |
+| Tienda y una categoría | `/tienda`, `/tienda/panes` |
+| Confirmar y comprobante | `/confirmar`, `/comprobante` |
+| Cuenta: datos, entrar, crear, verificar, recuperar | `/cuenta`, `/cuenta/entrar`, `/cuenta/crear`, `/cuenta/verificar`, `/cuenta/recuperar` |
+| Pedidos, favoritos, canasta predeterminada, forma de pago | `/cuenta/pedidos`, `/cuenta/favoritos`, `/cuenta/canasta`, `/cuenta/pago` |
+| El panel | `/admin` y `/admin/<sección>` |
 
-El CSS es copia del de React (commit `e4cd323`). Cada regla lleva su archivo
-y su línea de origen, y las páginas van sin encapsular para que las reglas
-sirvan tal cual.
+Las páginas van sin encapsular (`ViewEncapsulation.None`): su CSS se escribió
+para el HTML tal cual, con selectores de hijo directo (`>`).
