@@ -125,7 +125,7 @@ jobs:
           npm run probar
 
   # Se publica lo que arma Angular y nada mas. En Pages el sitio vive en
-  # /El_Tradicional/, de ahi el --base-href. Pages no sabe de las rutas de
+  # /el-tradicional/, de ahi el --base-href. Pages no sabe de las rutas de
   # Angular (/tienda, /admin): 404.html es una copia de index.html, asi que
   # cualquier ruta abre la app y el router decide. Va en dos jobs, como la
   # plantilla de GitHub: con los dos pasos en el mismo job, deploy-pages a
@@ -157,7 +157,7 @@ jobs:
         run: |
           set -euo pipefail
           npm ci
-          npx ng build --base-href /El_Tradicional/
+          npx ng build --base-href /el-tradicional/
           cp dist/el-tradicional/browser/index.html dist/el-tradicional/browser/404.html
 
       - name: Preparar GitHub Pages

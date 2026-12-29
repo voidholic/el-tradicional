@@ -8,3 +8,9 @@ dist/
 .env
 .env.*
 !.env.example
+
+# Notas y herramientas de trabajo locales: se quedan en cada maquina.
+/.claude/
+/.vscode/
+/PENDIENTES.md
+/skills-lock.json

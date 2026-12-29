@@ -1,7 +1,6 @@
 // ---- axe-core por todas las páginas del sitio Angular (paso 9) --------------------
 // La parte automática de la revisión WCAG (2.0, 2.1 y 2.2, niveles A y AA):
-// como .claude/herramientas/axe.mjs del sitio React, pero contra el sitio
-// Angular con la API LOCAL (ng serve --configuration local y Supabase local).
+// contra el sitio Angular con la API LOCAL (ng serve --configuration local y Supabase local).
 // Recorre cada página a 1280 y a 390 px: las de la tienda, la canasta abierta,
 // cada paso de la cuenta (vacío y con errores), confirmar (a domicilio, con
 // tarjeta y factura, con errores), el comprobante, el panel (como

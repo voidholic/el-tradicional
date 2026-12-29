@@ -18,7 +18,7 @@ const SCRIPT = fileURLToPath(new URL('../../bd/BD_EL_TRADICIONAL.sql', import.me
 
 // El script tiene dos pasos: crear la base (CREATE DATABASE) y, despues de
 // \connect, todo lo de dentro. PGlite ya es una base: se corre el paso 2,
-// como hace .claude/skills/probar-bd.
+// que crea las tablas, las reglas y los datos iniciales.
 const paso2 = () => {
   const sql = readFileSync(SCRIPT, 'utf8');
   const marca = sql.match(/^\\connect\s+\S+\s*$/m);

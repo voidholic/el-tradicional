@@ -60,7 +60,7 @@ npm run build        # ng build: dist/el-tradicional/browser
 
 El build de producción no debe dar avisos. Desde la rama `main`, Netlify lo
 publica con `netlify.toml` y el CI lo sube a GitHub Pages (con
-`--base-href /El_Tradicional/`). La rama `efra` no publica nada.
+`--base-href /el-tradicional/`).
 
 ## Probarlo
 
